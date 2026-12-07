@@ -1,6 +1,5 @@
-
 -- BangkaTanaw: Pump Boat Passenger Manifest
--- Database tables
+-- Database tables and instructor demo accounts
 
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -10,6 +9,26 @@ CREATE TABLE IF NOT EXISTS users (
     role ENUM('boat_operator', 'port_officer') NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Demo accounts for instructor testing
+INSERT INTO users (full_name, email, password, role)
+VALUES
+(
+    'Demo Boat Operator',
+    'operator@bangkatanaw.com',
+    '$2y$10$CmtnT/e1ZURoHs7aWvb8Wev2ux7z6KoecB.R6WgWtpu1yYOYfZ..y',
+    'boat_operator'
+),
+(
+    'Demo Port Officer',
+    'officer@bangkatanaw.com',
+    '$2y$10$UNboG7ipucho4UlVPal2luMB3NNLF9f3gG3KomlPf0usQl7bQv1Z.',
+    'port_officer'
+)
+ON DUPLICATE KEY UPDATE
+    full_name = VALUES(full_name),
+    password = VALUES(password),
+    role = VALUES(role);
 
 CREATE TABLE IF NOT EXISTS boats (
     id INT AUTO_INCREMENT PRIMARY KEY,
